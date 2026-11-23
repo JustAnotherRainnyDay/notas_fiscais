@@ -11,6 +11,9 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "pytest-random-order>=1.2.0",
     "ruff>=0.17.6",
     "taskipy>=1.14.1",
     "typos>=1.52.2",
@@ -35,3 +38,17 @@ extend-exclude = ['*.md']
 
 [tool.typos.default]
 extend-ignore-identifiers-re = ["selectin"]
+
+[tool.pytest]
+pythonpath = ['.']
+addopts = ['-p', 'no:warnings', '--random-order']
+
+[tool.taskipy.tasks]
+pre_lint = 'typos'
+lint = 'ruff check'
+pre_format = 'ruff check --fix'
+format = 'ruff format'
+run = 'fastapi dev'
+aaaa = 'task lint'
+test = 'pytest -s -x --cov=app -v'
+post_test = 'coverage html'
